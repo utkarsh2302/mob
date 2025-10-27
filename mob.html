@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brickbytes - Digital Solutions That Perform</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Unicorn Studio Loader Script -->
+    <script type="text/javascript">!function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.33/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();</script>
+    
+    <style>
+        /* Custom styles for animations and dark mode */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* bg-black */
+            color: #E5E7EB; /* text-gray-200 */
+        }
+        
+        /* Smooth fade-in on scroll animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom accent color for buttons and links */
+        .btn-primary {
+            @apply bg-blue-600 text-white font-medium py-3 px-6 rounded-lg shadow-md transition-all duration-300 ease-in-out;
+            @apply hover:bg-blue-700 hover:shadow-lg;
+        }
+        
+        .btn-secondary {
+            @apply bg-gray-800 text-gray-200 font-medium py-3 px-6 rounded-lg shadow-md transition-all duration-300 ease-in-out;
+            @apply hover:bg-gray-700 hover:shadow-lg;
+        }
+        
+        /* Active nav link style */
+        .nav-link.active {
+            @apply text-white bg-gray-800;
+        }
+
+        /* Simple dropdown styles */
+        .dropdown-menu {
+            display: none;
+            @apply absolute top-full left-0 mt-1 bg-gray-900 rounded-md shadow-lg py-1 z-50;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            @apply block w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-white;
+        }
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden"> <!-- Added overflow-x-hidden -->
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-black border-b border-gray-800/50 sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo / Brand Name -->
+            <a href="#" class="text-2xl font-bold text-white" onclick="navigateTo('home')">
+                Brickbytes
+            </a>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="#" class="nav-link px-4 py-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 transition-colors" data-page="home" onclick="navigateTo('home')">Home</a>
+                <a href="#" class="nav-link px-4 py-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 transition-colors" data-page="about" onclick="navigateTo('about')">About</a>
+                
+                <!-- Services Dropdown -->
+                <div class="relative dropdown">
+                    <button class="nav-link px-4 py-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 transition-colors flex items-center" data-page="services">
+                        Services
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item" data-page="webdev" onclick="navigateTo('webdev')">Website Development</a>
+                        <a href="#" class="dropdown-item" data-page="branding" onclick="navigateTo('branding')">Branding & Design</a>
+                        <a href="#" class="dropdown-item" data-page="marketing" onclick="navigateTo('marketing')">Digital Marketing</a>
+                    </div>
+                </div>
+                
+                <a href="#" class="nav-link px-4 py-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 transition-colors" data-page="contact" onclick="navigateTo('contact')">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white focus:outline-none p-2 rounded-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu (Full Screen) -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-black z-40 p-6 pt-24 transform -translate-x-full md:hidden">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-gray-400 hover:text-white p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <div class="flex flex-col space-y-4">
+            <a href="#" class="nav-link text-2xl font-medium text-gray-300 hover:text-white" data-page="home" onclick="navigateTo('home')">Home</a>
+            <a href="#" class="nav-link text-2xl font-medium text-gray-300 hover:text-white" data-page="about" onclick="navigateTo('about')">About</a>
+            <div class="pt-2">
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Services</h3>
+                <a href="#" class="nav-link block py-2 text-xl font-medium text-gray-300 hover:text-white" data-page="webdev" onclick="navigateTo('webdev')">Website Development</a>
+                <a href="#" class="nav-link block py-2 text-xl font-medium text-gray-300 hover:text-white" data-page="branding" onclick="navigateTo('branding')">Branding & Design</a>
+                <a href="#" class="nav-link block py-2 text-xl font-medium text-gray-300 hover:text-white" data-page="marketing" onclick="navigateTo('marketing')">Digital Marketing</a>
+            </div>
+            <a href="#" class="nav-link text-2xl font-medium text-gray-300 hover:text-white pt-2" data-page="contact" onclick="navigateTo('contact')">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <!-- Pages will be rendered here by JavaScript -->
+    <main id="content-container"></main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800/50 mt-24">
+        <div class="container mx-auto px-6 py-12 text-center text-gray-400">
+            <div class="space-y-4">
+                <p>Copyright &copy; 2025 Brickbytes. All rights reserved.</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-6">
+                    <a href="mailto:business@brickbytes.in" class="hover:text-white transition-colors">business@brickbytes.in</a>
+                    <span class="hidden sm:inline">&bull;</span>
+                    <a href="tel:+919509366432" class="hover:text-white transition-colors">+91 9509366432</a>
+                    <span class="hidden sm:inline">&bull;</span>
+                    <span>Amsterdam, Netherlands</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Navigation and Animations -->
+    <script>
+        const contentContainer = document.getElementById('content-container');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+        // --- Page Content Templates ---
+
+        function renderHome() {
+            return `
+                <!-- 
+                    ***************************************
+                    *** Hero Section with WebGL         ***
+                    ***************************************
+                -->
+                <section class="w-full h-[calc(100vh_-_73px)] fade-in-section is-visible">
+                    <!-- Full-screen WebGL iFrame -->
+                    <iframe src='https://my.spline.design/reactiveorb-Ot4tjIPjueVPIvNvmjPaerU3/' frameborder='0' width='100%' height='100%'></iframe>
+                </section>
+                <!-- 
+                    ***************************************
+                    *** End of Hero Section             ***
+                    ***************************************
+                -->
+
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Services Section -->
+                    <section id="services" class="pt-24 md:pt-32 fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+                            Our Services
+                        </h2>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <!-- 🌐 Services Section -->
+<style>
+  .service-tile {
+    background: linear-gradient(135deg, rgba(0, 208, 132, 0.12) 0%, rgba(0, 153, 204, 0.18) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.4s ease;
+  }
+
+  .service-tile:hover {
+    background: linear-gradient(135deg, rgba(0, 208, 132, 0.25) 0%, rgba(0, 153, 204, 0.35) 100%);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 40px rgba(0, 153, 204, 0.35);
+    border-color: rgba(0, 255, 204, 0.3);
+  }
+</style>
+
+<!-- Service 1 -->
+<div class="service-tile">
+  <h3 class="text-2xl font-semibold text-white mb-4">Website Development</h3>
+  <p class="text-gray-300">
+    We build high-performance, secure, and scalable websites. From custom-coded solutions and 3D motion graphics to robust platforms like WordPress and Shopify, we engineer the perfect digital experience for your users.
+  </p>
+</div>
+
+<!-- Service 2 -->
+<div class="service-tile">
+  <h3 class="text-2xl font-semibold text-white mb-4">Branding & Design</h3>
+  <p class="text-gray-300">
+    Your brand is more than a logo. We create compelling brand identities and stunning visual designs that connect with your audience, establish credibility, and set you apart from the competition.
+  </p>
+</div>
+
+<!-- Service 3 -->
+<div class="service-tile">
+  <h3 class="text-2xl font-semibold text-white mb-4">Digital Marketing</h3>
+  <p class="text-gray-300">
+    We drive measurable growth. Through expert SEO, targeted Meta Ads, comprehensive performance marketing, and engaging social media management, we build your audience, turn clicks into customers, and maximize your return on investment.
+  </p>
+</div>
+
+
+                        </div>
+                    </section>
+                    
+                    <!-- About Us Blurb -->
+                    <style>
+  .gradient-card {
+    background: linear-gradient(135deg, rgba(0, 200, 180, 0.12) 0%, rgba(0, 120, 255, 0.18) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+  }
+
+  .gradient-card:hover {
+    background: linear-gradient(135deg, rgba(0, 200, 180, 0.25) 0%, rgba(0, 120, 255, 0.35) 100%);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 120, 255, 0.3);
+    border-color: rgba(0, 255, 255, 0.25);
+  }
+</style>
+
+<section class="pt-24 md:pt-32 fade-in-section">
+  <div class="gradient-card p-10 md:p-16 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+      Your Integrated Digital Department
+    </h2>
+    <p class="text-lg text-gray-200 max-w-4xl mx-auto">
+      Brickbytes was built to be the single, reliable partner for your entire digital footprint. We provide a full suite of services—from foundational website development to advanced performance marketing—all under one roof. Consider us your dedicated team of experts, focused on delivering cohesive results without the hassle of managing multiple vendors.
+    </p>
+  </div>
+</section>
+
+
+                    <!-- Our Process Section -->
+                   <style>
+  .process-card {
+    background: linear-gradient(135deg, rgba(0, 208, 132, 0.12) 0%, rgba(0, 153, 204, 0.18) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.4s ease;
+  }
+
+  .process-card:hover {
+    background: linear-gradient(135deg, rgba(0, 208, 132, 0.25) 0%, rgba(0, 153, 204, 0.35) 100%);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 153, 204, 0.35);
+    border-color: rgba(0, 255, 204, 0.3);
+  }
+
+  .process-number {
+    background: linear-gradient(135deg, #00b8b8 0%, #0099cc 100%);
+    box-shadow: 0 4px 15px rgba(0, 153, 204, 0.4);
+    transition: all 0.4s ease;
+  }
+
+  .process-card:hover .process-number {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(0, 255, 255, 0.5);
+  }
+</style>
+
+<section class="pt-24 md:pt-32 fade-in-section">
+  <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-16">
+    Our Process
+  </h2>
+
+  <div class="relative grid md:grid-cols-3 gap-8">
+    <!-- Dashed line for desktop -->
+    <div class="hidden md:block absolute top-1/2 left-0 right-0 border-t-2 border-dashed border-gray-700"
+      style="transform: translateY(-50%); z-index: -1;"></div>
+
+    <!-- Step 1 -->
+    <div class="relative process-card p-8 text-center">
+      <div
+        class="process-number absolute -top-6 left-1/2 -translate-x-1/2 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
+        1
+      </div>
+      <h3 class="text-2xl font-semibold text-white mt-8 mb-4">Discover & Strategize</h3>
+      <p class="text-gray-300">
+        We begin every project with a deep dive into your business, audience, and goals. We analyze the market and
+        develop a custom, data-driven strategy that sets the exact blueprint for our collective success.
+      </p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="relative process-card p-8 text-center">
+      <div
+        class="process-number absolute -top-6 left-1/2 -translate-x-1/2 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
+        2
+      </div>
+      <h3 class="text-2xl font-semibold text-white mt-8 mb-4">Build & Launch</h3>
+      <p class="text-gray-300">
+        This is where the vision comes to life. Our development and design teams collaborate to build your website,
+        create your brand assets, and implement all technical solutions. We ensure every element is pixel-perfect before
+        launching.
+      </p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="relative process-card p-8 text-center">
+      <div
+        class="process-number absolute -top-6 left-1/2 -translate-x-1/2 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
+        3
+      </div>
+      <h3 class="text-2xl font-semibold text-white mt-8 mb-4">Grow & Optimize</h3>
+      <p class="text-gray-300">
+        Our partnership doesn't end at launch. We manage your social media presence, execute targeted marketing
+        campaigns, optimize your SEO, and analyze performance data to ensure you are continuously growing and achieving
+        a measurable return on investment.
+      </p>
+    </div>
+  </div>
+</section>
+
+                    
+                    <!-- Testimonials Section -->
+                    <section class="pt-24 md:pt-32 fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+                            Trusted by Businesses Like Yours
+                        </h2>
+                        <div class="text-center text-gray-500 italic p-12 bg-gray-900/30 rounded-lg border border-gray-800/50">
+                            Add 2-3 client testimonials here
+                        </div>
+                    </section>
+                    
+                    <!-- Final CTA Block -->
+                    <style>
+  .cta-card {
+    background: linear-gradient(135deg, rgba(0, 150, 255, 0.25) 0%, rgba(0, 210, 170, 0.3) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s ease;
+  }
+
+  .cta-card:hover {
+    background: linear-gradient(135deg, rgba(0, 150, 255, 0.35) 0%, rgba(0, 210, 170, 0.45) 100%);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 200, 255, 0.35);
+    border-color: rgba(0, 255, 255, 0.25);
+  }
+
+  .cta-button {
+    background: #fff;
+    color: #007acc;
+    font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 122, 204, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .cta-button:hover {
+    background: #e5f9ff;
+    box-shadow: 0 8px 30px rgba(0, 200, 255, 0.4);
+    transform: translateY(-3px);
+  }
+</style>
+
+<section class="pt-24 md:pt-32 fade-in-section">
+  <div class="cta-card p-10 md:p-16 text-center text-white">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+      Have an Idea? Let's Talk About It.
+    </h2>
+    <p class="text-lg text-gray-200 max-w-2xl mx-auto mb-10">
+      Whether you have a fully-scoped project or just a problem to solve, our team is ready to listen.
+    </p>
+    <button class="cta-button" onclick="navigateTo('contact')">
+      Book Your Free Consultation
+    </button>
+  </div>
+</section>
+
+                </div>
+            `;
+        }
+
+        function renderAbout() {
+            return `
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Page Header -->
+                    <section class="text-center fade-in-section is-visible mb-16 md:mb-24">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">About Brickbytes</h1>
+                        <p class="text-xl md:text-2xl text-blue-400 font-medium">We are your integrated digital department.</p>
+                    </section>
+                    
+                    <!-- Mission Statement -->
+                    <section class="fade-in-section mb-16 md:mb-24">
+                        <div class="bg-gray-900/50 rounded-lg shadow-lg border border-gray-800/50 p-10 md:p-16 text-center">
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                                Our Mission
+                            </h2>
+                            <p class="text-lg text-gray-300 max-w-4xl mx-auto">
+                                Our mission is to engineer high-performance digital assets and marketing strategies that deliver measurable results and a clear return on investment.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Our Approach -->
+                    <section class="fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+                            Our Approach
+                        </h2>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <!-- Point 1 -->
+                            <div class="bg-gray-900/50 p-8 rounded-lg shadow-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-4">Integrated Partnership (Our Philosophy)</h3>
+                                <p class="text-gray-300">
+                                    We are built to be your single, unified digital department. We manage the complexity so you get a cohesive experience, clear accountability, and one dedicated team focused on your goals.
+                                </p>
+                            </div>
+                            <!-- Point 2 -->
+                            <div class="bg-gray-900/50 p-8 rounded-lg shadow-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-4">Data-Driven Results</h3>
+                                <p class="text-gray-300">
+                                    A good partner delivers. We don't guess. Every strategy is backed by data, analyzed for performance, and relentlessly optimized to deliver a measurable return on your investment.
+                                </p>
+                            </div>
+                            <!-- Point 3 -->
+                            <div class="bg-gray-900/50 p-8 rounded-lg shadow-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-4">Technical Excellence</h3>
+                                <p class="text-gray-300">
+                                    We are engineers at heart. We ensure that every solution we build—from your website to your marketing campaigns—is secure, scalable, and technically sound for long-term success.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function renderWebDev() {
+            return `
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Page Header -->
+                    <section class="fade-in-section is-visible mb-16 md:mb-24">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-3xl">
+                            High-Performance Website Development
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl">
+                            Your website is your most important digital asset. We don't just build websites; we engineer high-performance, secure, and scalable platforms that serve as the engine for your business growth. From custom-coded applications to powerful e-commerce stores, our team has the technical excellence to bring your vision to life.
+                        </p>
+                    </section>
+                    
+                    <!-- Services List -->
+                    <section class="fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">
+                            Our Development Services
+                        </h2>
+                        <div class="space-y-6">
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Custom Website Development</h3>
+                                <p class="text-gray-300">For unique, complex projects, we build 100% custom-coded sites from the ground up, ensuring maximum performance and flexibility.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">WordPress & WooCommerce</h3>
+                                <p class="text-gray-300">We develop and customize powerful, easy-to-manage websites and e-commerce stores on the world's most popular platform.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Shopify Development</h3>
+                                <p class="text-gray-300">Our team builds and optimizes high-converting Shopify stores designed to scale your e-commerce business.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">3D & Motion Graphics</h3>
+                                <p class="text-gray-300">We integrate stunning 3D models and dynamic motion graphics to create immersive, unforgettable web experiences.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Wix & Platform-Based Design</h3>
+                                <p class="text-gray-300">We provide expert design and setup on platforms like Wix, creating professional websites quickly and efficiently.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Website Maintenance & Support</h3>
+                                <p class="text-gray-300">We keep your site secure, updated, and running at peak performance with our ongoing support packages.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+        
+        function renderBranding() {
+            return `
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Page Header -->
+                    <section class="fade-in-section is-visible mb-16 md:mb-24">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-3xl">
+                            Building Brands That Connect & Convert
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl">
+                            A great brand is more than a logo—it's the foundation of your relationship with your customers. Our team combines strategic thinking with creative design to build memorable brand identities that establish credibility, build trust, and set you apart from the competition. We design with purpose, ensuring every visual element drives your business forward.
+                        </p>
+                    </section>
+                    
+                    <!-- Services List -->
+                    <section class="fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">
+                            Our Branding & Design Services
+                        </h2>
+                        <div class="space-y-6">
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Brand Strategy & Identity</h3>
+                                <p class="text-gray-300">We help you discover your "why" and build a complete brand identity, including mission, voice, logo, and comprehensive visual guidelines.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">UI/UX Design (User Experience)</h3>
+                                <p class="text-gray-300">We design intuitive, user-friendly interfaces for web and mobile that provide a seamless and engaging experience for your visitors.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Website & Visual Design</h3>
+                                <p class="text-gray-300">We create stunning, modern web designs that capture your brand's essence and are optimized for conversion.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Marketing Collateral</h3>
+                                <p class="text-gray-300">We design all the assets you need to support your brand, including digital ad creative, social media templates, and business cards.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function renderMarketing() {
+            return `
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Page Header -->
+                    <section class="fade-in-section is-visible mb-16 md:mb-24">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-3xl">
+                            Data-Driven Marketing That Delivers ROI
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl">
+                            Digital marketing is a system of growth, not a guessing game. As your engineering-minded partner, we build marketing strategies on a foundation of data. We track every click, analyze every conversion, and relentlessly optimize your campaigns to ensure your budget is working as hard as you are. We don't just generate traffic; we deliver measurable results.
+                        </p>
+                    </section>
+                    
+                    <!-- Services List -->
+                    <section class="fade-in-section">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">
+                            Our Digital Marketing Services
+                        </h2>
+                        <div class="space-y-6">
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Search Engine Optimization (SEO)</h3>
+                                <p class="text-gray-300">We drive sustainable, organic growth by optimizing your site's technical health, content, and authority, ensuring you rank at the top for the keywords that matter.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Performance Marketing (PPC & Ads)</h3>
+                                <p class="text-gray-300">We manage your paid advertising campaigns (including Google Ads & Meta Ads) with a focus on one thing: maximizing your Return on Ad Spend (ROAS).</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Social Media Management</h3>
+                                <p class="text-gray-300">We build and engage your community. From content creation to daily management, we turn your social channels into powerful tools for brand loyalty and lead generation.</p>
+                            </div>
+                            <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800/50">
+                                <h3 class="text-2xl font-semibold text-white mb-2">Data & Analytics</h3>
+                                <p class="text-gray-300">We go beyond standard reports. We configure advanced analytics to track the full customer journey, providing clear insights into what's working and why.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function renderContact() {
+            return `
+                <div class="container mx-auto px-6 py-16 md:py-24">
+                    <!-- Page Header -->
+                    <section class="text-center fade-in-section is-visible mb-16 md:mb-24">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4">Let's Build Something Together</h1>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                            We're ready to listen. Whether you have a clear project in mind or just want to explore how Brickbytes can help your business grow, we'd love to talk. Fill out the form below or send us an email, and we'll get back to you right away.
+                        </p>
+                    </section>
+                    
+                    <!-- Contact Form & Info -->
+                    <section class="fade-in-section">
+                        <div class="grid md:grid-cols-2 gap-16">
+                            <!-- Contact Info -->
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-semibold text-white">Contact Information</h3>
+                                <div>
+                                    <h4 class="text-gray-400 text-sm font-medium mb-1">Email</h4>
+                                    <a href="mailto:business@brickbytes.in" class="text-lg text-blue-400 hover:text-blue-300">business@brickbytes.in</a>
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-400 text-sm font-medium mb-1">Phone</h4>
+                                    <a href="tel:+919509366432" class="text-lg text-blue-400 hover:text-blue-300">+91 9509366432</a>
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-400 text-sm font-medium mb-1">Location</h4>
+                                    <p class="text-lg text-gray-300">Amsterdam, Netherlands</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Form -->
+                            <form action="#" method="POST" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
+                                    <input type="text" name="name" id="name" required class="mt-1 block w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-md text-white focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                                    <input type="email" name="email" id="email" required class="mt-1 block w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-md text-white focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                                    <textarea name="message" id="message" rows="4" required class="mt-1 block w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-md text-white focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full btn-primary">
+                                        Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        // --- Navigation Logic ---
+        
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('-translate-x-full');
+            if (isHidden) {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                // Change icon to 'X'
+                mobileMenuButton.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            } else {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                // Change icon to 'Hamburger'
+                mobileMenuButton.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>`;
+            }
+        }
+
+        function navigateTo(page) {
+            let content = '';
+            switch (page) {
+                case 'about':
+                    content = renderAbout();
+                    break;
+                case 'webdev':
+                    content = renderWebDev();
+                    break;
+                case 'branding':
+                    content = renderBranding();
+                    break;
+                case 'marketing':
+                    content = renderMarketing();
+                    break;
+                case 'contact':
+                    content = renderContact();
+                    break;
+                case 'home':
+                default:
+                    content = renderHome();
+            }
+            
+            contentContainer.innerHTML = content;
+            window.scrollTo(0, 0); // Scroll to top on page change
+            
+            // Close mobile menu if open
+            if (!mobileMenu.classList.contains('-translate-x-full')) {
+                toggleMobileMenu();
+            }
+
+            // Update active nav link
+            updateActiveLink(page);
+            
+            // Re-initialize animations for new content
+            initFadeInAnimations();
+        }
+
+        function updateActiveLink(page) {
+            // Need to re-query navLinks inside the function to include mobile links
+            const allNavLinks = document.querySelectorAll('.nav-link');
+            
+            allNavLinks.forEach(link => {
+                const linkPage = link.getAttribute('data-page');
+                // Handle services dropdown highlighting
+                if (linkPage === 'services' && (page === 'webdev' || page === 'branding' || page === 'marketing')) {
+                    link.classList.add('active');
+                } else if (linkPage === page) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // --- Animation Logic ---
+        
+        let observer;
+
+        function initFadeInAnimations() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            
+            if (observer) {
+                observer.disconnect();
+            }
+
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // --- Initial Load ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load home page by default
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
+
+
